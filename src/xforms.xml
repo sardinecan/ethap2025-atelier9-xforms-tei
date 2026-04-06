@@ -6,7 +6,9 @@
     <teiHeader>
         <fileDesc>
             <titleStmt>
-                <title>AHN 2026 - XForms</title>
+                <title>ETHAP 2025</title>
+                <title type="subtitle">Atelier 9 : Déployer des formulaires pour son édition avec des Xforms</title>
+                <author>Josselin Morvan (université de Rouen Normandie)</author>
             </titleStmt>
             <publicationStmt>
                 <p>Document nativement numérique</p>
