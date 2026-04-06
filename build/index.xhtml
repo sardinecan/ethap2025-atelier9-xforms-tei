@@ -1,0 +1,119 @@
+<?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:etp="http://ethap2025/ns/1.0"
+      xmlns:ev="http://www.w3.org/2001/xml-events"
+      xmlns:file="http://expath.org/ns/file"
+      xmlns:h="http://www.w3.org/1999/xhtml"
+      xmlns:tei="http://www.tei-c.org/ns/1.0"
+      xmlns:x="http://www.w3.org/1999/xhtml"
+      xmlns:xf="http://www.w3.org/2002/xforms"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xs="http://www.w3.org/2001/XMLSchema"
+      xf:bogus="fix/Firefox/namespace/issue"
+      xs:bogus="fix/Firefox/namespace/issue"
+      xlink:bogus="fix/Firefox/namespace/issue"
+      etp:bogus="fix/Firefox/namespace/issue"
+      tei:bogus="fix/Firefox/namespace/issue"
+      lang="fr">
+   <head>
+      <meta name="viewport"
+            content="initial-scale=1, width=device-width, viewport-fit=cover"
+            charset="utf8"/>
+      <title>AHN 2026 - XForms</title>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css"/>
+      <model xmlns="http://www.w3.org/2002/xforms">
+         <instance id="tutorial">
+            <tutorial>
+               <entry>
+                  <title>ETHAP 2025</title>
+                  <file>slide1.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Éditer un fichier TEI avec XForms ?</title>
+                  <file>slide2.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Éditer un fichier TEI avec XForms ?</title>
+                  <file>slide3.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Éditer un fichier TEI avec XForms ?</title>
+                  <file>slide4.xhtml</file>
+               </entry>
+               <entry>
+                  <title>XForms pour les annexes</title>
+                  <file>slide5.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Prototype Ledoux</title>
+                  <file>slide6.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Prototype Flaubert</title>
+                  <file>slide7.xhtml</file>
+               </entry>
+               <entry>
+                  <title>Prototype indexation Wikidata</title>
+                  <file>slide8.xhtml</file>
+               </entry>
+            </tutorial>
+         </instance>
+         <instance id="nav">
+            <nav xmlns="">
+               <base/>
+               <file/>
+               <url/>
+            </nav>
+         </instance>
+         <bind ref="instance('nav')/url" calculate="concat(../base, ../file)"/>
+         <submission id="save"
+                     ref="instance('nav')"
+                     resource="nav.xml"
+                     method="put"
+                     replace="none"/>
+         <submission id="restore"
+                     replace="instance"
+                     instance="nav"
+                     resource="nav.xml"
+                     method="get"
+                     serialization="none"/>
+         <action ev:event="xforms-ready">
+            <setvalue ref="instance('nav')/file" value="instance('tutorial')/entry[1]/file"/>
+            <send submission="restore"/>
+         </action>
+      </model>
+   </head>
+   <body>
+      <group xmlns="http://www.w3.org/2002/xforms">
+         <action ev:event="xforms-value-changed">
+            <send submission="save"/>
+         </action>
+         <group>
+            <trigger ref="instance('tutorial')/entry[file=instance('nav')/file]/preceding-sibling::entry[1]">
+               <label>←</label>
+               <hint>
+                  <output ref="title"/>
+               </hint>
+               <setvalue ref="instance('nav')/file"
+                         value="context()/file"
+                         ev:event="DOMActivate"/>
+            </trigger>
+            <select1 ref="instance('nav')/file" appearance="{instance('nav')/appearance}">
+               <itemset ref="instance('tutorial')/entry">
+                  <label ref="title"/>
+                  <value value="file"/>
+               </itemset>
+            </select1>
+            <trigger ref="instance('tutorial')/entry[file=instance('nav')/file]/following-sibling::entry">
+               <label>→</label>
+               <hint>
+                  <output ref="title"/>
+               </hint>
+               <setvalue ref="instance('nav')/file"
+                         value="context()/file"
+                         ev:event="DOMActivate"/>
+            </trigger>
+         </group>
+         <h:iframe id="whyisthisneeded" src="{instance('nav')/url}"/>
+      </group>
+   </body>
+</html>
