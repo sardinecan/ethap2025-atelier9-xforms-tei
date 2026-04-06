@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:ev="http://www.w3.org/2001/xml-events">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>AHN 2026 - XForms</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Document nativement numérique</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Document nativement numérique</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div type="lesson">
+                <div type="slide">
+                    <head>ETHAP 2025</head>
+                    <p>Atelier 9 : Déployer des formulaires pour son édition avec des Xforms</p>
+                    <p>Josselin Morvan (université de Rouen Normandie)</p>
+                </div>
+                <div type="slide">
+                    <head>Éditer un fichier TEI avec XForms ?</head>
+                    <quote xml:lang="en">
+                        <p>Within XForms applications there is frequently a need to edit complex content within an XForms textarea element. In a simple use case, this can be simply adding simple formatting markup elements such as bold or italics to the text content of an element. <strong>A more complex use case might consist of adding TEI annotations</strong> that link person names, dates or geo-locations to controlled vocabularies.</p>
+                        <ref target="https://www.w3.org/MarkUp/Forms/wiki/Annotations">XForms Annotations, 2011</ref>
+                    </quote>
+                    <p><ref target="https://www.agencexml.com/xsltforms/tinymce.xml">XSLTForms - TinyMCE</ref></p>
+                </div>
+                <div type="slide">
+                    <head>Éditer un fichier TEI avec XForms ?</head>
+                    <p>Module d'annotation réalisé avec <ref target="https://jinntec.github.io/fore-docs/">Fore</ref> (client XFormien)</p>
+                    <figure>
+                        <graphic url="https://teipublisher.com/exist/apps/tei-publisher/doc/ann-overview-v9.png"/>
+                        <figDesc><ref target="https://teipublisher.com/exist/apps/tei-publisher/documentation/web-annotations">teiPublicsher - web annotations</ref></figDesc>
+                    </figure>
+                    <p>Intégration prochaine de <ref target="https://jinnelements.github.io/jinn-tap/">Jinn-tap</ref>, un <emph>rich text editor</emph>.</p>
+                </div>
+                <div type="slide">
+                    <head>Éditer un fichier TEI avec XForms ?</head>
+                    <p>Données « tabulaires » (annuaires, listes, tableaux, formulaires papier), ou dépouillements</p>
+                    <figure>
+                        <graphic url="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k204719d/f342/200,0,1450,800/full/0/native.jpg"/>
+                        <figDesc><ref target="https://github.com/anrExperts/almanak/">Exemple ANR Experts</ref></figDesc>
+                    </figure>
+                    <p>Population juive de Brest-Litovsk 1941-1942 ?</p>
+                </div>
+                <div type="slide">
+                    <head>XForms pour les annexes</head>
+                    <p>Index, dictionnaires, bases prosopographiques, etc.</p>
+                    <figure>
+                        <graphic url="../assets/images/prosopograph.png"/>
+                        <figDesc><ref target="https://github.com/sardinecan/prosopograph">Le prosopograph</ref></figDesc>
+                    </figure>
+                </div>
+                <div type="slide">
+                    <head>Prototype Ledoux</head>
+                    <p>Indexer des concepts.</p>
+                    <list>
+                        <item>Recours à <ref target="https://www.w3.org/TR/xptr-xpointer/">XPointer</ref> pour cibler des segments de texte.</item>
+                        <item>Xforms pour indexer</item>
+                    </list>
+                    <figure>
+                        <graphic url="../assets/images/ledoux.png"/>
+                        <figDesc><ref target="https://github.com/publicarchi/ledouxIndexing">Outil d’indexation Ledoux</ref></figDesc>
+                    </figure>
+                    <p></p>
+                </div>
+                <div type="slide">
+                    <head>Prototype Flaubert</head>
+                    <p>Quelle chaîne de traitement pour l'édition électronique des manuscrits de l'<emph>Éducation sentimentale</emph> ?</p>
+                    <list>
+                        <item>Produire une édition numérique génétique</item>
+                        <item>Permettre un rendu diplomatique</item>
+                        <item>Possibilité d'appariement avec la plateforme actuelle</item>
+                    </list>
+                    <p>Chaîne de traitement envisagée</p>
+                    <list>
+                        <item>Transcription avec eScriptorium</item>
+                        <item>Export eScriptorium (Page XML) et conversion XML-TEI</item>
+                        <item>Édition XML-TEI</item>
+                        <item>Publication web</item>
+                    </list>
+                    <p><ref target="https://text-image-0620f7.gitpages.huma-num.fr/">Prototype en ligne</ref></p>
+                </div>
+                <div type="slide" subtype="xforms">
+                    <head>Prototype indexation Wikidata</head>
+                    <div type="model">
+                        <xf:model id="model">
+                            <xf:action ev:event="xforms-ready">
+                                <xf:action while="instance('text')//tei:body//tei:persName[not(@xml:id)]">
+                                    <xf:insert context="instance('text')//tei:body//tei:persName[not(@xml:id)]"
+                                        origin="instance('identifier')/*:item/@xml:id"/>
+                                </xf:action>
+                                
+                                <xf:action while="instance('text')//tei:body//tei:persName[not(@ref)]">
+                                    <xf:insert context="instance('text')//tei:body//tei:persName[not(@ref)]"
+                                        origin="instance('identifier')/*:item/@ref"/>
+                                </xf:action>
+                            </xf:action>
+                            
+                            <xf:action ev:event="xforms-ready">
+                                <xf:action while="instance('text')//tei:body//tei:persName[@xml:id='']">
+                                    <xf:load>
+                                        <xf:resource value="concat('javascript:generateid(''','persName', ''')')"/>
+                                    </xf:load>
+                                </xf:action>
+                            </xf:action>
+                            
+                            <xf:action ev:event="callbackevent">
+                                <xf:setvalue ref="instance('text')//tei:body//tei:persName[@xml:id=''][not(preceding::tei:persName[ancestor::tei:body][@xml:id=''])]/@xml:id" value="event('response')"/>
+                            </xf:action>
+                            
+                            <xf:instance id="text" src="../assets/tei/idc1366.xml"/>
+                            
+                            <xf:instance id="identifier">
+                                <data xmlns="">
+                                    <item ref="" xml:id=""/>
+                                </data>
+                            </xf:instance>
+                            
+                            <xf:instance id="search">
+                                <data xmlns="">
+                                    <term/>
+                                </data>
+                            </xf:instance>
+                            
+                            <xf:instance id="result">
+                                <wikidata xmlns=""/>
+                            </xf:instance>
+                            
+                            <!-- Soumission API Wikidata -->
+                            <xf:submission id="wikidata"
+                                method="get"
+                                instance="result"
+                                replace="instance"
+                                serialization="none"
+                                mode="synchronous"
+                                mediatype="application/xml">
+                                <xf:resource value="concat(
+                                    'https://www.wikidata.org/w/api.php?action=wbsearchentities&amp;format=xml&amp;language=fr&amp;origin=*&amp;search=',
+                                    instance('search')/term)"/>
+                            </xf:submission>
+                        </xf:model>
+                    </div>
+                    <div type="content">
+                        <head>Prototype indexation Wikidata</head>
+                        <p>Effectuer l'appariement entre termes indexés et bases de connaissance</p>
+                        <div type="letter">
+                            <div type="text">
+                                <head><xf:output value="instance('text')/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[1]"/></head>
+                                <xf:output value="transform(instance('text'),'../assets/xsl/tei2html.xsl', false)" mediatype="text/html"/>
+                            </div>
+                            <div type="index">
+                                <head>Personnes citées dans cette lettre</head>
+                                <xf:repeat nodeset="instance('text')//tei:body//tei:persName">
+                                    <xf:var name="id" value="./@xml:id"/>
+                                    <xf:trigger>
+                                        <xf:label><xf:output ref="."/></xf:label>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:setvalue ref="instance('identifier')/*:item/@xml:id" value="$id"/>
+                                            <xf:setvalue ref="instance('search')/term" value="current()"/>
+                                            <xf:send submission="wikidata"/>
+                                            <xf:show dialog="dialogwikidata"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                </xf:repeat>
+                                
+                                <xf:dialog id="dialogwikidata" class="autocomplete">
+                                    <xf:output value="instance('text')//tei:body//tei:persName[@xml:id=instance('identifier')/*:item/@xml:id]"/>
+                                    <xf:repeat id="indexResult"
+                                        nodeset="instance('result')//*:entity">
+                                        <xf:trigger appearance="minimal">
+                                            <xf:label>
+                                                <xf:output value="concat(./@label, ', ', ./@description)"/>
+                                            </xf:label>
+                                            <xf:setvalue ref="instance('text')//tei:body//tei:persName[@xml:id=instance('identifier')/*:item/@xml:id]/@ref"
+                                                value="concat('#',current()/@id)" ev:event="DOMActivate"/>
+                                            <xf:hide ev:event="DOMActivate" dialog="dialogwikidata"/>
+                                        </xf:trigger>
+                                    </xf:repeat>
+                                    <lb/>
+                                    <xf:trigger>
+                                        <xf:label>Ok</xf:label>
+                                        <xf:hide ev:event="DOMActivate" dialog="dialogwikidata"/>
+                                    </xf:trigger>
+                                </xf:dialog>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div type="slide">
+                    <head>The End</head>
+                    <p>&lt;merci/&gt;</p>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>
