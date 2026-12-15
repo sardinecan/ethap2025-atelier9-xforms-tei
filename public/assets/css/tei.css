@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+
+div.letter {
+  display: grid;
+  grid-template-columns: minmax(40ch, 50ch) 25em ;
+  gap: 2em;
+  justify-content: center;
+  font-family: 'Crimson Pro', serif;
+}
+
+.superscript {
+  vertical-align: super;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.alignRight {
+  text-align: right;
+}
